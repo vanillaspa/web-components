@@ -124,9 +124,7 @@ function deriveComponentName(filePath) {
 */
 function parseSFCContent(rawContent) {
     const contentString = typeof rawContent === 'string' ? rawContent : rawContent?.default ?? '';
-    const sfc = new DOMParser().parseFromString(contentString, 'text/html');
-    if (!sfc) throw new Error('DOMParser returned null document');
-    return sfc;
+    return document.createRange().createContextualFragment(contentString);
 }
 
 /**
